@@ -20,7 +20,7 @@ async def cmd_start(message: Message, state: FSMContext) -> None:
     name = message.from_user.first_name or "kak"
     if config.is_admin(message.from_user.id):
         await message.answer(
-            f"👋 Halo admin <b>{name}</b>!\nPilih menu di bawah untuk mengelola toko.",
+            f"👋 Halo admin <b>{name}</b>!\nPilih menu di bawah untuk mengelola <b>Hachi Bot</b>.",
             reply_markup=admin_kb.main_menu(),
         )
     else:

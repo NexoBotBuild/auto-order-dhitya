@@ -1,4 +1,4 @@
-# Bot Auto-Order Telegram
+# Hachi Bot — Auto-Order Telegram
 
 Bot Telegram untuk jualan produk digital **otomatis**: admin masukkan produk, harga, dan stok; buyer browse → pesan → bayar **QRIS (Pakasir)** → stok **terkirim otomatis**. Dua sisi (admin & buyer), pagination di semua daftar, tombol cancel/back jelas di tiap langkah.
 

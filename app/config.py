@@ -41,7 +41,7 @@ PORT: int = int(os.getenv("PORT", "8080"))
 PUBLIC_BASE_URL: str = os.getenv("PUBLIC_BASE_URL", "").rstrip("/")
 
 # ---- Toko / lain-lain ----
-STORE_NAME: str = os.getenv("STORE_NAME", "TOKO DIGITAL")
+STORE_NAME: str = os.getenv("STORE_NAME", "Hachi Bot")
 ORDER_EXPIRE_SECONDS: int = int(os.getenv("ORDER_EXPIRE_SECONDS", "1800"))
 
 # Ukuran halaman pagination

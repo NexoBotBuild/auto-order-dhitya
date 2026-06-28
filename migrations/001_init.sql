@@ -75,5 +75,5 @@ CREATE TABLE IF NOT EXISTS settings (
 
 INSERT INTO settings (key, value) VALUES
     ('cara_order', E'Cara order:\n1. Tekan 🛍️ List Produk\n2. Pilih produk lalu pilih varian\n3. Tentukan jumlah, tekan ✅ Pesan\n4. Scan QRIS yang muncul & bayar\n5. Produk otomatis dikirim ke chat ini setelah pembayaran berhasil.'),
-    ('information', E'ℹ️ Toko digital otomatis 24 jam. Semua transaksi diproses oleh bot. Stok dikirim instan setelah pembayaran terkonfirmasi.')
+    ('information', E'ℹ️ Hachi Bot — toko digital otomatis 24 jam. Semua transaksi diproses oleh bot. Stok dikirim instan setelah pembayaran terkonfirmasi.')
 ON CONFLICT (key) DO NOTHING;
