@@ -6,6 +6,7 @@ import logging
 
 from aiogram import Bot
 
+from app.db import get_pool
 from app.keyboards import buyer as buyer_kb
 from app.notify import notify_delivery
 from app.services import orders as orders_svc
@@ -13,8 +14,20 @@ from app.services import pakasir
 
 log = logging.getLogger(__name__)
 
-EXPIRE_INTERVAL = 60      # detik
-POLL_INTERVAL = 20        # detik
+EXPIRE_INTERVAL = 60       # detik
+POLL_INTERVAL = 20         # detik
+KEEPALIVE_INTERVAL = 240   # detik — jaga koneksi DB tetap "hangat"
+
+
+async def keepalive_loop() -> None:
+    """Ping DB berkala agar koneksi tidak ditutup saat idle → hindari spike
+    handshake ulang (latency 2–5 dtk) pada aksi pertama setelah lama sepi."""
+    while True:
+        await asyncio.sleep(KEEPALIVE_INTERVAL)
+        try:
+            await get_pool().fetchval("SELECT 1")
+        except Exception:  # noqa: BLE001
+            log.exception("keepalive_loop error")
 
 
 async def expire_loop(bot: Bot) -> None:
@@ -62,4 +75,5 @@ def start_background_tasks(bot: Bot) -> list[asyncio.Task]:
     return [
         asyncio.create_task(expire_loop(bot)),
         asyncio.create_task(poll_payments_loop(bot)),
+        asyncio.create_task(keepalive_loop()),
     ]

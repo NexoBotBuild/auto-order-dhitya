@@ -62,4 +62,6 @@ def build_web_app(bot: Bot) -> web.Application:
     app.router.add_get("/", health)
     app.router.add_get("/health", health)
     app.router.add_post("/pakasir/webhook", pakasir_webhook)
+    # GET ke path webhook (dari browser/crawler) → balas OK, bukan 405.
+    app.router.add_get("/pakasir/webhook", health)
     return app
